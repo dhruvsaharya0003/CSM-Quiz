@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-atlan-primary: #3940E1;
+  --color-atlan-primary-light: #5B61E8;
+  --color-atlan-primary-dark: #2A30B8;
+  --color-atlan-accent: #6C63FF;
+  --color-atlan-success: #10B981;
+  --color-atlan-error: #EF4444;
+  --color-atlan-warning: #F59E0B;
+  --color-atlan-dark: #0D1117;
+  --color-atlan-dark-secondary: #161B22;
+  --color-atlan-dark-tertiary: #21262D;
+  --color-atlan-dark-border: #30363D;
+  --color-atlan-light: #F6F8FA;
+  --color-atlan-light-secondary: #FFFFFF;
+  --color-atlan-light-tertiary: #F0F2F5;
+  --color-atlan-light-border: #D0D7DE;
+  --color-atlan-text-dark: #C9D1D9;
+  --color-atlan-text-dark-secondary: #8B949E;
+  --color-atlan-text-light: #1F2328;
+  --color-atlan-text-light-secondary: #656D76;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased m-0;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-success {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+}
+
+@keyframes pulse-error {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.animate-pulse-success {
+  animation: pulse-success 0.6s ease-out;
+}
+
+.animate-pulse-error {
+  animation: pulse-error 0.6s ease-out;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.08) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
